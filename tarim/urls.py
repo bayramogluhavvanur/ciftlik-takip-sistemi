@@ -16,4 +16,10 @@ urlpatterns = [
         "ekimler/<int:pk>/duzenle/", views.EkimUpdateView.as_view(), name="ekim_duzenle"
     ),
     path("ekimler/<int:pk>/sil/", views.EkimDeleteView.as_view(), name="ekim_sil"),
+    path("hasat/", views.HasatListView.as_view(), name="hasat_listesi"),
+    path("hasat/ekle/", views.HasatCreateView.as_view(), name="hasat_ekle"),
+    path(
+        "hasat/<int:pk>/duzenle/", views.HasatUpdateView.as_view(), name="hasat_duzenle"
+    ),
+    path("hasat/<int:pk>/sil/", views.HasatDeleteView.as_view(), name="hasat_sil"),
 ]

@@ -1,0 +1,51 @@
+{% extends "tarim/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 m-0">Yem kayıtları</h1>
+  <a class="btn btn-success" href="{% url 'yem_ekle' %}">Yeni yem kaydı</a>
+</div>
+
+<h2 class="h5">Aylık özet</h2>
+<div class="table-responsive mb-4">
+  <table class="table table-sm align-middle">
+    <thead>
+      <tr><th>Ay</th><th>Alınan (kg)</th><th>Alınan tutar (₺)</th><th>Verilen (kg)</th></tr>
+    </thead>
+    {% for a in aylik %}
+    <tr>
+      <td>{{ a.ay|date:"F Y" }}</td>
+      <td>{{ a.alinan_kg|default_if_none:0 }}</td>
+      <td>{{ a.alinan_tutar|default_if_none:0|floatformat:2 }}</td>
+      <td>{{ a.verilen_kg|default_if_none:0 }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4" class="text-muted">Henüz kayıt yok.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<h2 class="h5">Tüm kayıtlar</h2>
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead>
+      <tr><th>İşlem</th><th>Tarih</th><th>Yem türü</th><th>Miktar (kg)</th><th>Tutar (₺)</th><th>Hayvan</th><th></th></tr>
+    </thead>
+    {% for k in kayitlar %}
+    <tr>
+      <td>{{ k.islem }}</td>
+      <td>{{ k.tarih|date:"d.m.Y" }}</td>
+      <td>{{ k.yem_turu }}</td>
+      <td>{{ k.miktar_kg }}</td>
+      <td>{{ k.toplam_fiyat|default_if_none:"-" }}</td>
+      <td>{{ k.hayvan|default:"Tüm sürü" }}</td>
+      <td class="text-end">
+        <a href="{% url 'yem_duzenle' k.pk %}" class="btn btn-sm btn-primary">Düzenle</a>
+        <a href="{% url 'yem_sil' k.pk %}" class="btn btn-sm btn-danger">Sil</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7" class="text-muted">Henüz yem kaydı yok.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

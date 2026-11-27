@@ -1,0 +1,32 @@
+{% extends "tarim/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 m-0">Aşılar{% if hayvan %} - {{ hayvan }}{% endif %}</h1>
+  <a class="btn btn-success" href="{% url 'asi_ekle' %}{% if hayvan %}?hayvan={{ hayvan.pk }}{% endif %}">Yeni aşı</a>
+</div>
+{% if hayvan %}
+<p><a href="{% url 'asi_listesi' %}">Tüm hayvanların aşılarını göster</a></p>
+{% endif %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead>
+      <tr><th>Hayvan</th><th>Aşı</th><th>Durum</th><th>Tarih</th><th>Sonraki aşı</th><th></th></tr>
+    </thead>
+    {% for a in asilar %}
+    <tr>
+      <td>{{ a.hayvan }}</td>
+      <td>{{ a.asi_adi }}</td>
+      <td>{{ a.durum }}</td>
+      <td>{{ a.tarih|date:"d.m.Y" }}</td>
+      <td>{{ a.sonraki_asi_tarihi|date:"d.m.Y" }}</td>
+      <td class="text-end">
+        <a href="{% url 'asi_duzenle' a.pk %}" class="btn btn-sm btn-primary">Düzenle</a>
+        <a href="{% url 'asi_sil' a.pk %}" class="btn btn-sm btn-danger">Sil</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6" class="text-muted">Henüz aşı kaydı yok.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

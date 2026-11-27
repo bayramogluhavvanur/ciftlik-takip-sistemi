@@ -4,7 +4,13 @@ from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("giris/", auth_views.LoginView.as_view(template_name="tarim/giris.html"), name="login"),
+    path(
+        "giris/",
+        auth_views.LoginView.as_view(template_name="tarim/giris.html"),
+        name="login",
+    ),
     path("cikis/", auth_views.LogoutView.as_view(), name="logout"),
+    path("hayvanlar/", include("hayvanlar.urls")),
+    #path("araclar/", include("araclar.urls")),
     path("", include("tarim.urls")),
 ]

@@ -29,7 +29,12 @@ class TarlaIslemi(models.Model):
 
 
 class Hasat(models.Model):
+    URUN_TURU = [(u, u) for u in ["Ot", "Saman", "Yonca"]]
+
     ekim = models.ForeignKey(Ekim, on_delete=models.CASCADE)
     bicim_tarihi = models.DateField()
-    urun_turu = models.CharField(max_length=100)  # yonca, arpa, saman...
+    urun_turu = models.CharField(max_length=100, choices=URUN_TURU)
     balya_sayisi = models.PositiveIntegerField()
+
+    def __str__(self):
+        return f"{self.ekim} - {self.urun_turu}: {self.balya_sayisi} balya"
