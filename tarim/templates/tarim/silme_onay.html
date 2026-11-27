@@ -1,0 +1,10 @@
+{% extends "tarim/base.html" %}
+{% block content %}
+<h1>Silinsin mi?</h1>
+<p>"{{ object }}" kaydı silinecek. Bu tarlaya bağlı ekim ve hasat kayıtları da silinir.</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger">Evet, sil</button>
+  <a href="javascript:history.back()" class="btn btn-secondary">Vazgeç</a>
+</form>
+{% endblock %}

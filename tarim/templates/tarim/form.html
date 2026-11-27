@@ -1,0 +1,10 @@
+{% extends "tarim/base.html" %}
+{% block content %}
+<h1 class="h3">Kayıt bilgileri</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-success">Kaydet</button>
+  <a href="javascript:history.back()" class="btn btn-secondary">Vazgeç</a>
+</form>
+{% endblock %}

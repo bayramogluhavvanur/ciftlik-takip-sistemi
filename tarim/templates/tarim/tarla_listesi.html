@@ -1,0 +1,20 @@
+{% extends "tarim/base.html" %}
+{% block content %}
+<h1 class="h3">Tarlalar</h1>
+<a class="btn btn-success mb-3" href="{% url 'tarla_ekle' %}">Yeni tarla</a>
+<table class="table table-hover align-middle">
+  <tr><th>İsim</th><th>Dönüm</th><th></th></tr>
+  {% for t in tarlalar %}
+  <tr>
+    <td>{{ t.isim }}</td>
+    <td>{{ t.donum }}</td>
+    <td>
+      <a href="{% url 'tarla_duzenle' t.pk %}" class="btn btn-sm btn-primary">Düzenle</a>
+      <a href="{% url 'tarla_sil' t.pk %}" class="btn btn-sm btn-danger">Sil</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="3">Henüz tarla yok.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
