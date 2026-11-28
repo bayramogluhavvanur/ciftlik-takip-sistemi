@@ -11,6 +11,6 @@ urlpatterns = [
     ),
     path("cikis/", auth_views.LogoutView.as_view(), name="logout"),
     path("hayvanlar/", include("hayvanlar.urls")),
-    #path("araclar/", include("araclar.urls")),
+    path("araclar/", include("araclar.urls")),
     path("", include("tarim.urls")),
 ]

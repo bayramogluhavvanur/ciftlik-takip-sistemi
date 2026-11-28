@@ -1,0 +1,66 @@
+{% extends "tarim/base.html" %}
+{% block content %}
+<p><a href="{% url 'arac_listesi' %}">&larr; Tüm araçlar</a></p>
+<h1 class="h3">{{ arac.marka }} {{ arac.model_adi }} <small class="text-muted">{{ arac.plaka }}</small></h1>
+<p>{{ arac.get_tur_display }} &middot; {{ arac.km_veya_saat }} {% if arac.tur == 'traktor' %}saat{% else %}km{% endif %}</p>
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+  <h2 class="h5 m-0">Belgeler (muayene, sigorta)</h2>
+  <a class="btn btn-sm btn-success" href="{% url 'belge_ekle' %}?arac={{ arac.pk }}">Yeni belge</a>
+</div>
+<div class="table-responsive mb-4">
+  <table class="table table-sm align-middle">
+    <thead>
+      <tr><th>Belge</th><th>Bitiş tarihi</th><th>Durum</th><th></th></tr>
+    </thead>
+    {% for b in belgeler %}
+    <tr>
+      <td>{{ b.belge_turu }}</td>
+      <td>{{ b.bitis_tarihi|date:"d.m.Y" }}</td>
+      <td>
+        {% if b.kalan_gun < 0 %}
+        <span class="badge bg-danger">Süresi doldu</span>
+        {% elif b.kalan_gun <= 30 %}
+        <span class="badge bg-warning text-dark">{{ b.kalan_gun }} gün kaldı</span>
+        {% else %}
+        <span class="badge bg-success">{{ b.kalan_gun }} gün kaldı</span>
+        {% endif %}
+      </td>
+      <td class="text-end">
+        <a href="{% url 'belge_duzenle' b.pk %}" class="btn btn-sm btn-primary">Düzenle</a>
+        <a href="{% url 'belge_sil' b.pk %}" class="btn btn-sm btn-danger">Sil</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4" class="text-muted">Henüz belge kaydı yok.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h2 class="h5 m-0">Bakımlar</h2>
+  <a class="btn btn-sm btn-success" href="{% url 'bakim_ekle' %}?arac={{ arac.pk }}">Yeni bakım</a>
+</div>
+<div class="table-responsive">
+  <table class="table table-sm align-middle">
+    <thead>
+      <tr><th>Tarih</th><th>Bakım</th><th>Km / Saat</th><th>Sonraki bakım</th><th>Tutar (₺)</th><th></th></tr>
+    </thead>
+    {% for k in bakimlar %}
+    <tr>
+      <td>{{ k.tarih|date:"d.m.Y" }}</td>
+      <td>{{ k.bakim_turu }}</td>
+      <td>{{ k.km_veya_saat|default_if_none:"-" }}</td>
+      <td>{{ k.sonraki_bakim_tarihi|date:"d.m.Y" }} {% if k.sonraki_bakim_km %}/ {{ k.sonraki_bakim_km }}{% endif %}</td>
+      <td>{{ k.fiyat }}</td>
+      <td class="text-end">
+        <a href="{% url 'bakim_duzenle' k.pk %}" class="btn btn-sm btn-primary">Düzenle</a>
+        <a href="{% url 'bakim_sil' k.pk %}" class="btn btn-sm btn-danger">Sil</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6" class="text-muted">Henüz bakım kaydı yok.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
